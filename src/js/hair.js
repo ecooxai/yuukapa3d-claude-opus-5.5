@@ -165,7 +165,7 @@ const ASYM = 0.06; // extra +x sweep of the lower back hair (m)
 function chainDefs() {
   const C = [];
   const backY = [0.02, -0.08, -0.2, -0.33, -0.46, -0.58, -0.7];
-  const Wx = [0.108, 0.142, 0.17, 0.194, 0.224, 0.268, 0.31]; // half-width at theta = 90
+  const Wx = [0.112, 0.152, 0.188, 0.212, 0.238, 0.276, 0.314]; // half-width at theta = 90
   const Zc = [-0.112, -0.114, -0.13, -0.144, -0.152, -0.16, -0.164];
   const wrap = [0.022, 0.022, 0.02, -0.008, -0.012, -0.014, -0.016]; // forward wrap (+) / backward flare (-) at the sides
   const ths = [91, 104, 124, 145, 166, 180, 194, 215, 236, 256, 269];

@@ -39,3 +39,4 @@ iter38 10:35 score 97 - tidier outer hair ends (less broom-like splay of the edg
 iter39 10:36 score 97 - painted crease shadows radiating from the gripped pillow corner
 iter40 10:38 score 97 - fuller upper hair curtain (wider back-hair silhouette around the shoulders)
 iter41 10:46 score 97 - side hair framing the face flares slightly wider past the cheeks
+iter42 10:57 score 97 - wider back-hair curtain at shoulder/elbow level so the hair shows past the arms from the front
