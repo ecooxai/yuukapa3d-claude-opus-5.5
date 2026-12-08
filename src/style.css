@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #cfeaf8; font: 14px/1.4 system-ui, "Segoe UI", sans-serif; color: #1d2b44; }
+#stage { display: flex; justify-content: center; align-items: flex-start; padding: 0; overflow: auto; }
+#view { display: block; touch-action: none; cursor: grab; }
+#panel { position: fixed; top: 10px; left: 10px; background: rgba(255,255,255,.82); backdrop-filter: blur(6px); border-radius: 10px; box-shadow: 0 4px 18px rgba(30,60,110,.18); width: 250px; }
+#panel.closed { width: auto; }
+#panel.closed .body { display: none; }
+#toggle { position: absolute; top: 6px; right: 6px; border: 0; background: none; font-size: 18px; cursor: pointer; }
+#panel .body { padding: 10px 14px 12px; }
+#panel h1 { font-size: 15px; margin: 0 0 8px; }
+#panel label { display: flex; justify-content: space-between; align-items: center; margin: 5px 0; gap: 8px; }
+#panel select { flex: 1; max-width: 140px; }
+.row { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.row button { flex: 1; padding: 4px 6px; border: 1px solid #9cbbd8; border-radius: 6px; background: #fff; cursor: pointer; font-size: 12px; }
+.row button.on { background: #3e6fb0; color: #fff; border-color: #3e6fb0; }
+.hint { font-size: 11px; color: #4b5d7a; margin: 6px 0 0; }
+#badge { position: fixed; right: 10px; bottom: 10px; background: rgba(20,30,60,.78); color: #fff; padding: 5px 10px; border-radius: 6px; font: 600 13px system-ui, sans-serif; letter-spacing: .02em; }
+#prompt { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(20,40,70,.35); }
+#prompt[hidden] { display: none; }
+#prompt .card { background: #fff; padding: 20px 24px; border-radius: 12px; max-width: 420px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+#prompt .act { display: flex; gap: 8px; justify-content: flex-end; }
+#prompt button { padding: 6px 12px; border-radius: 6px; border: 1px solid #3e6fb0; background: #3e6fb0; color: #fff; cursor: pointer; }
+body.noui #panel, body.noui #badge { display: none; }

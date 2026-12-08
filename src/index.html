@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuukapa 3D · Claude Opus 5.5 · Claude Code · three.js</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.webgpu.js", "three/webgpu": "./vendor/three.webgpu.js", "three/tsl": "./vendor/three.tsl.js" } }</script>
+</head>
+<body>
+<main id="stage"><canvas id="view"></canvas></main>
+<aside id="panel">
+  <button id="toggle" title="Settings">⚙</button>
+  <div class="body">
+    <h1>Yuukapa 3D</h1>
+    <label>Renderer <select id="backend"><option value="webgpu">WebGPU</option><option value="webgl">WebGL 2</option></select></label>
+    <label>Resolution <select id="res">
+      <option value="default">900 × 1200</option><option value="480">480p</option><option value="1280">1280 (720p)</option>
+      <option value="1080">1080p</option><option value="2k">2K</option><option value="4k">4K</option></select></label>
+    <label>Orientation <select id="orient"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+    <div class="row"><button data-mode="walk">Walk</button><button data-mode="inplace">In place</button><button data-mode="pose">Pose</button></div>
+    <div class="row"><button data-view="front">Front</button><button data-view="left">Left</button><button data-view="right">Right</button><button data-view="back">Back</button><button data-view="face">Face</button></div>
+    <div class="row"><button id="spin">Turntable</button></div>
+    <p class="hint">Drag to orbit · Shift/right-drag to pan · wheel to zoom<br><span id="backendName"></span> · <span id="fps"></span></p>
+  </div>
+</aside>
+<div id="prompt" hidden><div class="card"><p class="msg"></p><div class="act"></div></div></div>
+<div id="badge"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
