@@ -25,7 +25,7 @@ function drawEye(g, cx, cy, s, closed) {
     g.restore(); return;
   }
   // eye opening shape (upper lid arc, lower lid softer)
-  const top = (t) => [-W * 0.52 + t * W * 1.06, 0.0058 + Math.sin(t * Math.PI) * 0.0052 + t * 0.0002]; // heavy, slightly flat upper lid: sleepy half-lidded look
+  const top = (t) => [-W * 0.52 + t * W * 1.06, 0.0062 + Math.sin(t * Math.PI) * 0.0038 - t * 0.0006]; // heavy, slightly flat upper lid: sleepy half-lidded look
   g.beginPath();
   for (let i = 0; i <= 20; i++) { const [x, y] = top(i / 20); i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)); }
   g.quadraticCurveTo(X(W * 0.62), Y(-0.011), X(W * 0.05), Y(-0.0145));
@@ -37,7 +37,7 @@ function drawEye(g, cx, cy, s, closed) {
   let gr = g.createLinearGradient(0, Y(0.016), 0, Y(0.0));
   gr.addColorStop(0, 'rgba(150,140,200,0.55)'); gr.addColorStop(1, 'rgba(150,140,200,0)'); g.fillStyle = gr; g.fillRect(X(-W), Y(0.02), (X(W) - X(-W)) * s, Y(-0.02) - Y(0.02));
   // iris
-  const ix = X(0.0015), iy = Y(-0.0005), rx = 0.0112 * PX, ry = 0.0146 * PX;
+  const ix = X(0.0015), iy = Y(-0.0012), rx = 0.0124 * PX, ry = 0.0158 * PX;
   gr = g.createLinearGradient(0, iy - ry, 0, iy + ry);
   gr.addColorStop(0, '#24184f'); gr.addColorStop(0.3, '#4a32a6'); gr.addColorStop(0.68, '#7a62e6'); gr.addColorStop(1, '#c4b6ff');
   g.fillStyle = gr; g.beginPath(); g.ellipse(ix, iy, rx, ry, 0, 0, Math.PI * 2); g.fill();

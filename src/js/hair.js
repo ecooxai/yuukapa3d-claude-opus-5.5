@@ -135,7 +135,7 @@ function bangs(sink) {
     const p4 = p3.clone().add(v3(sx * 0.4, (endY - p3.y) * 0.5, 0.002 * front));
     const p5 = v3(p3.x + sx, endY, p3.z + ez * front);
     if (endY > p3.y - 0.01) { p4.y = p3.y - 0.006; p5.y = Math.min(endY, p3.y - 0.014); }
-    lockArrays([p0, p1, p2, p3, p4, p5], { width: w, thick, seg: 22, ring: 8, taper, out: outHead, bulge: 0.05 }, sink);
+    lockArrays([p0, p1, p2, p3, p4, p5], { width: w * (thick > 0.005 ? 1.22 : 1), thick, seg: 22, ring: 8, taper, out: outHead, bulge: 0.05 }, sink);
   }
   // thin strands: [theta, endY, sweepX] - the parted strand between the eyes and two that cross over neighbouring clumps
   for (const [th, endY, sx] of [[2, 0.05, -0.006], [-20, 0.088, 0.03], [21, 0.09, -0.026]]) {
@@ -165,7 +165,7 @@ const ASYM = 0.06; // extra +x sweep of the lower back hair (m)
 function chainDefs() {
   const C = [];
   const backY = [0.02, -0.08, -0.2, -0.33, -0.46, -0.58, -0.7];
-  const Wx = [0.104, 0.13, 0.152, 0.174, 0.208, 0.258, 0.305]; // half-width at theta = 90
+  const Wx = [0.108, 0.142, 0.17, 0.194, 0.224, 0.268, 0.31]; // half-width at theta = 90
   const Zc = [-0.112, -0.114, -0.13, -0.144, -0.152, -0.16, -0.164];
   const wrap = [0.022, 0.022, 0.02, -0.008, -0.012, -0.014, -0.016]; // forward wrap (+) / backward flare (-) at the sides
   const ths = [91, 104, 124, 145, 166, 180, 194, 215, 236, 256, 269];
@@ -252,7 +252,7 @@ export function buildHair(headRest, bones, boneList) {
     for (const L of locks) {
       const { dth } = L;
       const lm = L.wisp ? 0.97 + 0.05 * rnd() : dth === 0 ? 1 : 0.82 + rnd() * 0.2;
-      const splay = def.kind === 'front' ? (L.wisp ? 0.025 : 0.008 * (rnd() - 0.3)) : side * side * (L.wisp ? 0.025 + 0.015 * L.wisp : 0.01 + 0.025 * rnd());
+      const splay = def.kind === 'front' ? (L.wisp ? 0.025 : 0.008 * (rnd() - 0.3)) : side * side * (L.wisp ? 0.012 + 0.008 * L.wisp : 0.008 + 0.02 * rnd());
       const path = chainPath(def, dth, lm, defs, splay, def.kind === 'back' ? rnd() * 6.283 : null).map((p) => p.clone().add(HR));
       long.onVertex = (q, c) => {
         // weight by height along the chain (rest particles descend monotonically below particle 0)

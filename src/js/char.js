@@ -28,6 +28,23 @@ function shortsFolds(p) {
   const waist = smoothstep(0.80, 0.77, p.y).mul(smoothstep(0.74, 0.77, p.y)).mul(0.6);
   return smoothstep(0.6, 0.85, g).mul(max(hem, waist)).mul(0.6);
 }
+// white piping that follows the scalloped shorts hem (same edge formula as tools/build.mjs shortsF)
+function shortsHemPipe(p) {
+  const th = atan(p.z, abs(p.x).sub(0.097));
+  const u = fract(th.div(6.2831853).mul(10.0)).mul(2.0).sub(1.0);
+  const edge = float(0.64).sub(max(u.mul(u).oneMinus(), 0.0).sqrt().mul(0.014)).add(th.cos().mul(0.004));
+  return smoothstep(0.0019, 0.0008, abs(p.y.sub(edge).sub(0.0065))).mul(step(p.y, 0.7));
+}
+// white piping along the scalloped sleeve hem (sleeveCut in tools/build.mjs: arm axis from upperarm (0.132s,1.24,-0.016) along ARM)
+function sleeveHemPipe(p) {
+  const sx = p.x.sign(); const px = p.x.sub(sx.mul(0.132)), py = p.y.sub(1.24), pz = p.z.add(0.016);
+  const along = px.mul(sx).mul(0.643).sub(py.mul(0.766));
+  const th = atan(px.mul(-0.766).sub(py.mul(sx).mul(0.643)), pz);
+  const u = fract(th.div(6.2831853).mul(7.0)).mul(2.0).sub(1.0);
+  const edge = float(0.124).add(max(u.mul(u).oneMinus(), 0.0).sqrt().mul(0.018));
+  const perp2 = px.mul(px).add(py.mul(py)).add(pz.mul(pz)).sub(along.mul(along)); // squared distance from the arm axis
+  return smoothstep(0.0026, 0.0012, abs(along.sub(edge).add(0.011))).mul(step(0.1, along)).mul(step(perp2, 0.072 * 0.072));
+}
 export const PAL = {
   skin: ['#fff3ef', '#f2c3bd', '#c98f8c'],
   pj: ['#d3edf7', '#9cc6dd', '#5d8bb0'],
@@ -116,6 +133,7 @@ export async function loadCharacter(base = './assets/') {
     extra: (c, n, t) => {
       let r = pjExtra(c, n, t);
       r = mix(r, r.mul(vec3(0.8, 0.86, 0.94)), shirtFolds(positionGeometry));
+      r = mix(r, mix(col('#eaf6fb'), col('#ffffff'), t), sleeveHemPipe(positionGeometry).mul(0.9));
       // pocket (character's left chest) + placket line, painted in rest space
       const p = positionGeometry; const front = smoothstep(0.02, 0.05, p.z);
       const px = p.x.sub(0.074), py = p.y.sub(1.072);
@@ -147,7 +165,10 @@ export async function loadCharacter(base = './assets/') {
     },
   });
   const shortsMat = toonMaterial({ lit: PAL.pj[0], shade: PAL.pj[1], threshold: 0.1, rim: 0.08, side: THREE.DoubleSide, inner: '#b2d4e6', innerMask: (p) => smoothstep(0.76, 0.72, p.y), // lining only near the leg openings (the waist tuck under the hem confuses aOuter)
-    extra: (c, n, t) => mix(mix(pjExtra(c, n, t), pjExtra(c, n, t).mul(vec3(0.8, 0.86, 0.94)), shortsFolds(positionGeometry)), col(PAL.pj[1]), smoothstep(0.785, 0.822, positionGeometry.y).mul(0.75)) }); // contact shadow under the shirt hem
+    extra: (c, n, t) => {
+      const r = mix(mix(pjExtra(c, n, t), pjExtra(c, n, t).mul(vec3(0.8, 0.86, 0.94)), shortsFolds(positionGeometry)), col(PAL.pj[1]), smoothstep(0.785, 0.822, positionGeometry.y).mul(0.75)); // contact shadow under the shirt hem
+      return mix(r, mix(col('#eaf6fb'), col('#ffffff'), t), shortsHemPipe(positionGeometry).mul(0.9));
+    } });
   const whiteMat = (rim = 0.0) => toonMaterial({ lit: PAL.white[0], shade: PAL.white[1], threshold: -0.15, soft: 0.06, rim, rimColor: '#ffffff', side: THREE.DoubleSide });
   const pinkMat = toonMaterial({ lit: PAL.pink[0], shade: PAL.pink[1], threshold: -0.1 });
   const pillowMat = toonMaterial({
@@ -159,17 +180,21 @@ export async function loadCharacter(base = './assets/') {
       c = mix(c, col('#ffffff'), smoothstep(0.88, 0.98, ndl).mul(0.8)); // sheen on the crown
       const edge = smoothstep(0.07, 0.008, abs(p.z)); // the dome falls off toward the seam: soft blue-grey occlusion
       let r = mix(c, mix(col('#c3cce8'), col('#e4e9f7'), t), edge.mul(0.75));
+      // painted crease shadows radiating from the gripped corner (+x,+y), matching the sculpted wrinkles in tools/build.mjs
+      const gx = p.x.sub(0.31), gy = p.y.sub(0.22); const gr = length(vec2(gx, gy)), ga = atan(gy, gx);
+      const crease = smoothstep(0.55, 0.95, sin(ga.mul(11.0).add(gr.mul(16.0)))).mul(smoothstep(0.42, 0.04, gr)).mul(smoothstep(0.012, 0.04, gr));
+      r = mix(r, mix(col('#b9c2e0'), col('#d3d9ef'), t), crease.mul(0.8));
       const seam = smoothstep(0.0066, 0.0042, abs(p.z));
       return mix(r, mix(col('#8f97b6'), col('#b4bad3'), t), seam);
     },
   });
   const furExtra = (c, n, t) => c; // reserved
-  const collarMat = toonMaterial({ lit: PAL.pj[0], shade: PAL.pj[1], threshold: 0.06, soft: 0.05, rim: 0 });
+  const collarMat = toonMaterial({ lit: '#f2f9fd', shade: '#cfe0ee', threshold: 0.06, soft: 0.05, rim: 0 }); // near-white lapels like the reference
   const M = {
     body: [skinMat, PAL.skin[2], 0.0013], 'hand.L': [handMat, PAL.skin[2], 0.0007], 'hand.R': [handMat, PAL.skin[2], 0.0007],
     head: [headMat, PAL.skin[2], 0.0011], haircap: [hair.capMat, PAL.hair[2], 0.0016],
     headband: [whiteMat(0.15), PAL.white[2], 0.0012], bow: [whiteMat(0.1), PAL.white[2], 0.001],
-    shirt: [shirtMat, PAL.pj[2], 0.0014], collar: [collarMat, PAL.pj[2], 0], collarPipe: [whiteMat(), '#9db9cf', 0.0006], shorts: [shortsMat, PAL.pj[2], 0.0014],
+    shirt: [shirtMat, PAL.pj[2], 0.0014], collar: [collarMat, PAL.pj[2], 0], collarPipe: [toonMaterial({ lit: '#a8cbe4', shade: '#88abc8', threshold: 0.06, soft: 0.05, rim: 0 }), '#7f9fbc', 0.0006], shorts: [shortsMat, PAL.pj[2], 0.0014],
     'slipper.L': [whiteMat(0.2), PAL.white[2], 0.0014], 'slipper.R': [whiteMat(0.2), PAL.white[2], 0.0014],
     'sbow.L': [pinkMat, PAL.pink[2], 0.0006], 'sbow.R': [pinkMat, PAL.pink[2], 0.0006],
     pillow: [pillowMat, '#8f99bb', 0.0016]

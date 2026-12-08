@@ -27,3 +27,14 @@ iter26 10:00 score 96 - rounded collar/piping shell rims (smooth edges instead o
 iter27 10:03 score 96 - puffier bloomer shorts legs (wider toward the gathered hem)
 iter28 10:03 score 97 - thicker halo band with a stronger cyan inner line like the reference
 iter29 10:06 score 97 - wider collar overhang over the shirt neck cut (cleaner V edge)
+iter30 10:14 score 97 - larger, taller irises filling the eye opening (less sclera, softer gaze like the reference)
+iter31 10:15 score 97 - near-white lapels with light-blue piping like the reference (also hides the far-lapel edge zigzag)
+iter32 10:15 score 97 - wider main bangs clumps (fewer gaps, more cohesive swept fringe)
+iter33 10:18 score 97 - bolder scalloped sleeve hems (7 large scallops) and deeper shorts-hem scallops like the reference
+iter34 10:19 score 97 - flatter, slightly drooping upper lids for the sleepy half-lidded look
+iter35 10:22 score 97 - white piping following the scalloped shorts hem; higher crotch bridge (no inner-thigh speck in the inseam slit)
+iter36 10:24 score 97 - white piping following the scalloped sleeve hems
+iter37 10:34 score 97 - straight pointed lapels converging at the V (instead of rounded Peter Pan lobes), small notch at the collar band
+iter38 10:35 score 97 - tidier outer hair ends (less broom-like splay of the edge wisps)
+iter39 10:36 score 97 - painted crease shadows radiating from the gripped pillow corner
+iter40 10:38 score 97 - fuller upper hair curtain (wider back-hair silhouette around the shoulders)

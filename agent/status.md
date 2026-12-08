@@ -4,7 +4,7 @@
 
 **Session:** 2026-12-08 06:22 to ~11:22 PST (5 h budget).
 
-**Result:** iteration 29, score **97/100**. The 98 goal was not reached; see `continue.md`.
+**Result:** iteration 40, score **97/100**. The 98 goal was not reached; see `continue.md`.
 
 ## What exists
 - **Renderer:** three r187 WebGPU with TSL toon materials and inverted-hull outlines. WebGL is opt-in from the settings panel; a WebGPU failure shows a prompt instead of an automatic fallback.
@@ -13,14 +13,14 @@
 - **Hair:** chain-simulated locks (`src/js/hair.js`), with an angel-ring and streak highlight shader.
 - **Motion:** procedural walk (`src/js/rig.js`) with a natural gait. All 8 checked phases look natural from front, side and back. The right hand stays on the head; the pillow swings in the left hand.
 - **Face:** canvas-painted texture (`src/js/textures.js`) with sleepy half-lidded eyes, blush hatching and a small mouth.
-- **Clothes:** broad shirt-blue pyjama lapels with a white piping band (separate `collarPipe` mesh), a rounded pocket with a piped opening, painted cloth folds on the shirt and shorts, and puffy bloomer shorts.
-- **Iterations:** history in `agent/iterations/` (iter01–iter29 and log.txt).
+- **Clothes:** near-white pointed pyjama lapels with light-blue piping (separate `collarPipe` mesh), scalloped sleeve and shorts hems with painted white piping, painted pillow creases, a rounded pocket with a piped opening, painted cloth folds on the shirt and shorts, and puffy bloomer shorts.
+- **Iterations:** history in `agent/iterations/` (iter01–iter40 and log.txt).
 
 ## Known gaps (why 97 rather than 98)
-- **Collar:** the lapels are rounded rather than truly notched. In the 3/4 view the far lapel's piping shows a slight zigzag where it is seen edge-on.
-- **Bangs:** softer now (hair-tone outlines), but the clumps are still a little straight compared with the reference's swept side part.
-- **Close-up jaggies:** the shirt neck cut and the shorts hem still show faint surface-net stair-steps up close.
-- **Partial rebuilds are broken:** `ONLY=<mesh> node tools/build.mjs` produces a corrupt asset (a slab over the neck, print lost). Always run a full build (about 2–3 min).
+- **Hair volume:** the reference hair is fuller and fans out wider around the face and shoulders. Ours is still a fairly narrow, straight curtain, even after iter40 widened it.
+- **Lapels:** ours are straight and pointed; the reference's are slightly rounded. The notch at the collar band is mostly hidden by hair.
+- **Bangs:** wider clumps now, but still a little comb-like compared with the reference's swept side part.
+- **Partial rebuilds are broken:** `ONLY=<mesh> node tools/build.mjs` produces a corrupt asset. Always run a full build (about 2–3.3 min).
 
 ## Deploy
 - **Live:** https://ecooxai.github.io/yuukapa3d-claude-opus-5.5/ (gh-pages = `dist/`)

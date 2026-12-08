@@ -3,7 +3,7 @@
 You are continuing **yuukapa-3d**, a procedural three.js (r187, WebGPU + TSL) 3D recreation of the anime girl in `ref/yuukapa.png`. Ignore the cat in that image.
 - **Character:** long indigo hair, a white fluffy headband with a bow, a halo, light-blue cat-print pyjamas and fluffy slippers. She has a pillow in her left hand and her right hand on her head.
 - **Scene:** she walks naturally on a light-blue background with the label "Claude Opus 5.5" above her.
-- **Progress:** the last session ended at iteration 29 with a score of 97/100. The goal is **98/100**.
+- **Progress:** the last session ended at iteration 40 with a score of 97/100. The goal is **98/100**.
 - **Where to look:** `agent/status.md` for the current state, `agent/iterations/log.txt` for the history and `task.md` for the original task text.
 
 ## Rules (from the user; keep them)
@@ -36,10 +36,10 @@ You are continuing **yuukapa-3d**, a procedural three.js (r187, WebGPU + TSL) 3D
 - **Headless Chromium:** `/home/a/.local/archpkg/pacman/usr/bin/chromium` with `VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_icd.json`. puppeteer-core is in `../node_modules`.
 
 ## Highest-value next steps (in order)
-1. **True notched lapels.** Cut a small V notch where the lapel meets the collar band (`collarRegion` in `tools/build.mjs`), and clean up the far lapel's piping, which zigzags when seen edge-on in the 3/4 view.
-2. **Swept bangs from a side part.** In `src/js/hair.js` `bangs()`, curve the clumps toward the character's left with a less spiky tip taper.
-3. **Shirt neck-cut and shorts-hem stair-steps.** Round those shell edges with `smax`, as was done for the collar.
-4. **Fix the `ONLY=` partial rebuild** in `tools/build.mjs` (merging into the previous asset breaks offsets) so iterations go faster.
+1. **Fuller hair silhouette.** In `src/js/hair.js` `chainDefs()`, widen the upper `Wx` values further, add outer locks that fan away from the shoulders, and add a slight outward flare on the side hair framing the face. This is runtime-only; no rebuild is needed.
+2. **Softly rounded lapel tips.** In `collarRegion` in `tools/build.mjs`, round the pointed `low` cut with a small `smax` radius.
+3. **Swept bangs from a side part.** In `bangs()` in `hair.js`, curve the clumps toward the character's left with a softer tip taper.
+4. **Fix the `ONLY=` partial rebuild** in `tools/build.mjs` (merging into the previous asset breaks offsets).
 
 ## Deploy
 Redeploy dist:

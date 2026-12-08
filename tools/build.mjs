@@ -216,7 +216,7 @@ function sleeveCut(x, y, z, S) { // >0 outside (beyond hem)
   const s = S === 'L' ? 1 : -1; const ua = P('upperarm.' + S); const dir = [ARM[0] * s, ARM[1], 0];
   const p = [x - ua[0], y - ua[1], z - ua[2]]; const along = V.dot(p, dir);
   const perp = V.sub(p, V.mul(dir, along)); const e1 = [0, 0, 1], e2 = V.cross(dir, e1); const th = Math.atan2(V.dot(perp, e2), V.dot(perp, e1));
-  return Math.min(along - (0.128 + scallop(th, 9, 0.011)), 0.09 - V.len(perp)); // only near the arm axis
+  return Math.min(along - (0.124 + scallop(th, 7, 0.018)), 0.09 - V.len(perp)); // only near the arm axis
 }
 const SHIRT_T = 0.007;
 const V_Y0 = 1.125, V_K = 1.75; // front V opening: y = V_Y0 + V_K*|x|
@@ -243,10 +243,12 @@ function collarRegion(x, y, z) { // <0 inside the collar outline
   const ring = rr - 0.094 - 0.018 * smoothstep(-0.02, 0.07, z); // band over the shoulders / back of neck
   // front flaps: distance from the V edge, widening toward the shoulders, rounded tip at the bottom
   const vEdge = (Math.abs(x) * V_K - (y - V_Y0)) / Math.hypot(V_K, 1); // <0 inside the V opening
-  const w = 0.042 + 0.058 * smoothstep(V_Y0, 1.24, y);
-  const tip = Math.hypot(Math.abs(x) - 0.014, Math.max(0, (V_Y0 + 0.022) - y)) - 0.034;
-  const flap = Math.max(vEdge - w, -z, tip, -(y - (V_Y0 - 0.014)));
-  const region = smin(smax(ring, -(y - 1.17 - 0.35 * Math.max(0, z - 0.03)), 0.01), flap, 0.012); // rounded joins
+  const w = 0.034 + 0.03 * smoothstep(V_Y0, 1.24, y);
+  const low = ((V_Y0 - 0.012 + 1.25 * (Math.abs(x) - 0.01)) - y) / Math.hypot(1, 1.25); // straight lower edge -> pointed lapel corner
+  const flap = Math.max(vEdge - w, -z, low);
+  let region = smin(smax(ring, -(y - 1.17 - 0.35 * Math.max(0, z - 0.03)), 0.01), flap, 0.012); // rounded joins
+  const notch = 0.012 - (Math.abs(Math.abs(x) - 0.1) + Math.abs(y - 1.192)); // V notch where lapel meets the collar band
+  region = smax(region, notch * (z > 0 ? 1 : -1), 0.002);
   return smax(region, -neckCut(x, y, z) - 0.013, 0.002); // overhang the shirt's cut edge so its stair-steps stay hidden
 }
 function collarF(x, y, z) {
@@ -280,10 +282,10 @@ function shortsF(x, y, z) {
   let d = Math.max(o, -(o + shortsT(y)));
   d = Math.max(d, y - 0.985);
   const th = Math.atan2(z, Math.abs(x) - 0.097);
-  const hem = 0.64 + scallop(th, 10, 0.0095) * -1 + 0.004 * Math.cos(th);
+  const hem = 0.64 + scallop(th, 10, 0.014) * -1 + 0.004 * Math.cos(th);
   d = Math.max(d, hem - y);
   // separate the legs below the crotch
-  d = smax(d, -Math.max(Math.abs(x) - 0.0015 - 0.085 * Math.max(0, 0.745 - y), y - 0.745), 0.006); // inseam: low crotch, narrow gap widening slightly towards the hem
+  d = smax(d, -Math.max(Math.abs(x) - 0.0015 - 0.085 * Math.max(0, 0.725 - y), y - 0.725), 0.006); // inseam: low crotch, narrow gap widening slightly towards the hem
   return d;
 }
 
