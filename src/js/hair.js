@@ -206,8 +206,8 @@ function chainPath(def, dth, lenMul, defs, splay = 0, wave = null) {
   const L = def.len * lenMul;
   // front side locks: over the collarbone and down in front of the shoulder, clear of the chest
   const dx = side * dth * 0.0012;
-  return [sp(th, 40, 0.084), sp(th, 22, 0.099), sp(th, 2, 0.1015), v3(side * 0.088 + dx, -0.04, 0.052), v3(side * 0.09 + dx, -0.12, 0.096),
-    v3(side * (0.093 + splay * 0.4) + dx, -0.22, 0.136), v3(side * (0.097 + splay) + dx, -L, 0.128)];
+  return [sp(th, 40, 0.084), sp(th, 22, 0.099), sp(th, 2, 0.1015), v3(side * 0.092 + dx, -0.04, 0.052), v3(side * 0.097 + dx, -0.12, 0.096),
+    v3(side * (0.106 + splay * 0.4) + dx, -0.22, 0.136), v3(side * (0.114 + splay) + dx, -L, 0.128)];
 }
 
 export function buildHair(headRest, bones, boneList) {

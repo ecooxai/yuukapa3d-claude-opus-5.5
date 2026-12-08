@@ -3,7 +3,7 @@
 You are continuing **yuukapa-3d**, a procedural three.js (r187, WebGPU + TSL) 3D recreation of the anime girl in `ref/yuukapa.png`. Ignore the cat in that image.
 - **Character:** long indigo hair, a white fluffy headband with a bow, a halo, light-blue cat-print pyjamas and fluffy slippers. She has a pillow in her left hand and her right hand on her head.
 - **Scene:** she walks naturally on a light-blue background with the label "Claude Opus 5.5" above her.
-- **Progress:** the last session ended at iteration 40 with a score of 97/100. The goal is **98/100**.
+- **Progress:** the last session ended at iteration 41 with a score of 97/100. The goal is **98/100**.
 - **Where to look:** `agent/status.md` for the current state, `agent/iterations/log.txt` for the history and `task.md` for the original task text.
 
 ## Rules (from the user; keep them)

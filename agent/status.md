@@ -4,7 +4,7 @@
 
 **Session:** 2026-12-08 06:22 to ~11:22 PST (5 h budget).
 
-**Result:** iteration 40, score **97/100**. The 98 goal was not reached; see `continue.md`.
+**Result:** iteration 41, score **97/100**. The 98 goal was not reached; see `continue.md`.
 
 ## What exists
 - **Renderer:** three r187 WebGPU with TSL toon materials and inverted-hull outlines. WebGL is opt-in from the settings panel; a WebGPU failure shows a prompt instead of an automatic fallback.
@@ -14,7 +14,7 @@
 - **Motion:** procedural walk (`src/js/rig.js`) with a natural gait. All 8 checked phases look natural from front, side and back. The right hand stays on the head; the pillow swings in the left hand.
 - **Face:** canvas-painted texture (`src/js/textures.js`) with sleepy half-lidded eyes, blush hatching and a small mouth.
 - **Clothes:** near-white pointed pyjama lapels with light-blue piping (separate `collarPipe` mesh), scalloped sleeve and shorts hems with painted white piping, painted pillow creases, a rounded pocket with a piped opening, painted cloth folds on the shirt and shorts, and puffy bloomer shorts.
-- **Iterations:** history in `agent/iterations/` (iter01–iter40 and log.txt).
+- **Iterations:** history in `agent/iterations/` (iter01–iter41 and log.txt).
 
 ## Known gaps (why 97 rather than 98)
 - **Hair volume:** the reference hair is fuller and fans out wider around the face and shoulders. Ours is still a fairly narrow, straight curtain, even after iter40 widened it.
